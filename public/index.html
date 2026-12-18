@@ -121,7 +121,7 @@ function startDemo(){if(demoMode)return;demoMode=true;$('banner').hidden=false;S
 async function api(path,o={}){
  if(!demoMode){
   try{
-   const r=await fetch(path,{headers:{'Content-Type':'application/json'},...o});
+   const r=await fetch(path,{cache:'no-store',headers:{'Content-Type':'application/json'},...o});
    if(!(r.headers.get('content-type')||'').includes('json'))throw 0;
    return{status:r.status,data:await r.json()};
   }catch(e){startDemo();}
