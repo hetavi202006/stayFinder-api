@@ -2,223 +2,103 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StayFinder – Find and book your stay</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251f">
+<title>StayFinder | Find your somewhere</title>
+<meta name="description" content="Discover stays across India's favourite destinations with StayFinder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f7f9;--card:#fff;--text:#12263a;--muted:#5b6b7a;--line:#d9e3ea;--accent:#0e7c86;--accent-ink:#fff;--bad:#b4230f;--ok:#17703a;color-scheme:light;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b28;--card:#152636;--text:#e8f0f6;--muted:#9db0c0;--line:#25384a;--accent:#3fc1cc;--accent-ink:#06222a;--bad:#ff8a78;--ok:#6fd49a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1b28;--card:#152636;--text:#e8f0f6;--muted:#9db0c0;--line:#25384a;--accent:#3fc1cc;--accent-ink:#06222a;--bad:#ff8a78;--ok:#6fd49a;color-scheme:dark}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 18px 48px}
-header{padding:28px 0 8px}
-h1{font:700 clamp(1.9rem,5vw,2.8rem)/1.1 Georgia,"Times New Roman",serif;margin:0 0 6px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:0 0 18px;max-width:52ch}
-.banner{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:0 0 16px;color:var(--muted);font-size:.92rem}
-form.search{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:3px}
-input{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 11px}
-input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:8px;padding:10px 18px;background:var(--accent);color:var(--accent-ink)}
-button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-button.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
-form.search button{align-self:end}
-h2{font:700 1.25rem/1.2 Georgia,serif;margin:30px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.hotel{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.band{height:74px;display:flex;align-items:flex-end;padding:10px 14px;color:#fff;font:700 1.05rem Georgia,serif}
-.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.price{font-weight:700;font-size:1.15rem}.muted{color:var(--muted);font-size:.9rem}
-.hotel button{margin-top:auto}
-.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted)}
-.msg{margin-top:10px;font-size:.95rem}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}
-summary{cursor:pointer;font-weight:600}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);padding:20px;width:min(440px,92vw)}
-dialog::backdrop{background:rgba(5,15,25,.6)}
-.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
-.mb{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
-@media (max-width:640px){form.search{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){button{transition:filter .15s}button:hover{filter:brightness(1.08)}}
+:root{--ink:#18231f;--muted:#758078;--line:#e8ece8;--paper:#fff;--canvas:#f7f8f5;--green:#176b50;--green2:#0f513d;--lime:#d9f27c;--gold:#e4b86b;--shadow:0 18px 50px rgba(24,45,35,.09}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.55 'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.container{width:min(1180px,calc(100% - 44px));margin:auto}
+.topline{background:#10251f;color:#dce9df;font-size:12px;text-align:center;padding:8px 15px;letter-spacing:.04em}.nav{height:78px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:relative;z-index:3}.navinner{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 23px Manrope,sans-serif;letter-spacing:-1.2px}.brandmark{width:36px;height:36px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:19px}.brand span em{font-style:normal;color:var(--green)}.navlinks{display:flex;gap:30px;align-items:center}.navlinks a{color:#526158;text-decoration:none;font-size:14px;font-weight:600}.navlinks a:hover{color:var(--green)}.navright{display:flex;gap:10px;align-items:center}.navright button{border:1px solid var(--line);background:white;padding:10px 16px;border-radius:999px;font-weight:700;color:var(--ink)}.navright .host{background:var(--green);border-color:var(--green);color:white}
+.hero{min-height:490px;background:linear-gradient(90deg,rgba(10,31,24,.83) 0%,rgba(10,31,24,.52) 47%,rgba(10,31,24,.08) 100%),url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85') center 54%/cover;display:flex;align-items:center;color:white}.heroContent{padding:70px 0 105px;max-width:690px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#e5f1e8;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.eyebrow:before{content:'';width:25px;height:1px;background:var(--lime)}.hero h1{font:800 clamp(42px,6vw,68px)/1.05 Manrope,sans-serif;letter-spacing:-3px;margin:20px 0 16px;max-width:650px}.hero h1 span{color:var(--lime)}.hero p{font-size:17px;color:#e1e9e2;max-width:500px;margin:0}
+.searchWrap{margin-top:-58px;position:relative;z-index:2}.searchPanel{background:#fff;border-radius:18px;padding:13px;box-shadow:0 22px 65px rgba(10,31,24,.18);display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:8px}.searchField{padding:9px 15px;border-right:1px solid var(--line);min-width:0}.searchField label{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#87928b;margin-bottom:4px}.searchField input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-weight:700;font-size:15px;min-width:0}.searchField input::placeholder{color:#a4ada6;font-weight:500}.primary{border:0;background:var(--green);color:white;border-radius:12px;padding:0 27px;font-weight:800;transition:.2s}.primary:hover{background:var(--green2);transform:translateY(-1px)}.section{padding:64px 0 0}.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.kicker{color:var(--green);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.section h2{font:800 clamp(25px,3vw,34px)/1.15 Manrope,sans-serif;letter-spacing:-1.2px;margin:7px 0 0}.sectionHead p{color:var(--muted);margin:7px 0 0}.textlink{color:var(--green);font-weight:800;text-decoration:none;white-space:nowrap}.destinations{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.destination{height:205px;border:0;border-radius:15px;overflow:hidden;position:relative;text-align:left;color:white;padding:0;background:#20372c}.destination img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.destination:hover img{transform:scale(1.06)}.destination:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,22,16,.78),transparent 65%)}.destLabel{position:absolute;z-index:1;bottom:15px;left:15px}.destLabel strong{display:block;font:800 18px Manrope}.destLabel small{color:#e0e9e1}
+.resultsSection{padding-top:74px}.resultsToolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.resultsToolbar h2{margin:0}.sort{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:white;color:#4e5b53;font-weight:600}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.hotel{background:#fff;border:1px solid #e9ede9;border-radius:16px;overflow:hidden;box-shadow:0 5px 20px rgba(25,47,35,.035);transition:transform .2s,box-shadow .2s}.hotel:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.photo{height:205px;position:relative;background:#dce5df}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photoTag{position:absolute;top:13px;left:13px;background:rgba(255,255,255,.94);color:#315443;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.04em}.heart{position:absolute;right:13px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.94);font-size:18px;color:#3d5146}.hotelBody{padding:17px}.hotelMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:12px}.rating{background:#eaf3ed;color:#225b40;border-radius:6px;padding:4px 7px;font-weight:800}.hotel h3{font:800 18px/1.25 Manrope;margin:10px 0 5px;letter-spacing:-.35px}.hotelDesc{color:var(--muted);font-size:13px;min-height:20px}.hotelBottom{display:flex;align-items:end;justify-content:space-between;border-top:1px solid #edf0ed;margin-top:15px;padding-top:13px;gap:10px}.price{font:800 22px Manrope;letter-spacing:-.7px}.price small{font:500 12px 'DM Sans';color:var(--muted);letter-spacing:0}.bookBtn{border:0;border-radius:9px;background:var(--green);color:#fff;padding:10px 14px;font-size:12px;font-weight:800}.empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #cbd8cf;border-radius:16px;padding:45px 20px;color:var(--muted)}.empty strong{display:block;color:var(--ink);font:800 19px Manrope;margin-bottom:5px}
+.promise{margin-top:70px;background:#eaf1e9;padding:30px 0}.promiseGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.promiseItem{display:flex;align-items:center;gap:13px}.promiseIcon{width:43px;height:43px;border-radius:13px;background:white;display:grid;place-items:center;font-size:20px}.promiseItem strong{display:block;font-weight:800}.promiseItem small{color:#6e7d72}
+footer{background:#10251f;color:#e4eee6;margin-top:70px;padding:48px 0 25px}.footerGrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:45px}.footerBrand{color:white}.footerBrand p{max-width:360px;color:#aebfb2;font-size:13px}.footerCol strong{display:block;margin-bottom:12px;color:#fff}.footerCol a{display:block;color:#aebfb2;text-decoration:none;font-size:13px;margin:8px 0}.copyright{border-top:1px solid #2a4035;margin-top:35px;padding-top:18px;color:#8fa397;font-size:12px;display:flex;justify-content:space-between;gap:10px}
+details.admin{margin-top:24px;background:white;border:1px solid var(--line);border-radius:13px;padding:15px 18px}details.admin summary{font-weight:800;cursor:pointer}.formGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.formGrid label,.dialog label{display:block;font-size:12px;font-weight:700;color:#65746a;margin-bottom:5px}.formGrid input,.dialog input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;outline-color:var(--green)}.msg{font-size:13px;margin-top:9px}.ok{color:#18734c}.err{color:#b33c31}
+dialog{border:0;border-radius:20px;padding:0;width:min(480px,calc(100% - 28px));box-shadow:0 25px 90px rgba(0,0,0,.25);color:var(--ink)}dialog::backdrop{background:rgba(7,23,17,.62);backdrop-filter:blur(3px)}.dialog{padding:26px}.dialogTop{display:flex;justify-content:space-between;align-items:start}.dialog h2{font:800 24px Manrope;margin:0 0 5px}.dialog p{color:var(--muted);margin:0 0 20px;font-size:13px}.close{border:0;background:#f1f4f1;border-radius:50%;width:34px;height:34px;font-size:18px}.dialogGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dialogGrid .wide{grid-column:1/-1}.estimate{background:#f1f6f1;border-radius:10px;padding:12px;margin-top:15px;font-weight:700;color:#315a42;font-size:13px}.dialogActions{display:flex;gap:10px;margin-top:18px}.dialogActions button{padding:12px 16px;border-radius:10px;flex:1;font-weight:800}.secondary{border:1px solid var(--line);background:white;color:var(--ink)}
+.bookingManage{display:flex;gap:10px;max-width:500px;margin-top:15px}.bookingManage input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:11px}.bookingManage button{border:0;background:#e9f1eb;color:#24543b;border-radius:9px;padding:0 15px;font-weight:800}
+@media(max-width:900px){.destinations{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.searchPanel{grid-template-columns:1fr 1fr}.searchField:nth-child(2){border-right:0}.searchPanel .primary{min-height:50px;grid-column:1/-1}.hero{min-height:450px}.navlinks{gap:16px}}
+@media(max-width:620px){.container{width:min(100% - 30px,1180px)}.topline{font-size:10px}.nav{height:66px}.brand{font-size:21px}.navlinks{display:none}.navright button{padding:9px 12px;font-size:12px}.hero{min-height:430px;background-position:60% center}.heroContent{padding:58px 0 90px}.hero h1{font-size:45px;letter-spacing:-2px}.hero p{font-size:15px}.searchWrap{margin-top:-48px}.searchPanel{grid-template-columns:1fr 1fr;padding:9px}.searchField{padding:7px 9px}.searchField input{font-size:13px}.searchPanel .primary{grid-column:1/-1}.section{padding-top:48px}.destinations{grid-template-columns:repeat(2,1fr);gap:10px}.destination{height:165px}.destination:last-child{display:none}.grid{grid-template-columns:1fr;gap:15px}.photo{height:220px}.resultsSection{padding-top:55px}.sectionHead{align-items:start}.sectionHead p{font-size:13px}.promiseGrid{grid-template-columns:1fr;gap:18px}.footerGrid{grid-template-columns:1fr 1fr;gap:25px}.footerGrid>div:first-child{grid-column:1/-1}.copyright{flex-direction:column}.formGrid{grid-template-columns:1fr 1fr}.bookingManage{flex-wrap:wrap}.bookingManage input{flex-basis:100%;height:44px}.bookingManage button{height:42px}.dialogGrid{grid-template-columns:1fr}.dialogGrid .wide{grid-column:auto}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<h1>Find a stay you’ll like</h1>
-<p class="sub">Search hotels by city and budget, check availability for your dates, and book in one step.</p>
-</header>
-<div id="banner" class="banner" hidden>Demo mode: the StayFinder API isn’t connected, so hotels and bookings live only in this browser tab. Run the project with Docker to use the real PostgreSQL database.</div>
-
-<form class="search" id="searchForm">
-<div><label for="city">City</label><input id="city" placeholder="Goa, Jaipur, Manali…" autocomplete="off"></div>
-<div><label for="maxPrice">Max price per night (₹)</label><input id="maxPrice" type="number" min="1" placeholder="Any"></div>
-<button type="submit">Search hotels</button>
-</form>
-
-<h2 id="resultsTitle">Hotels</h2>
-<div id="hotels" class="grid" aria-live="polite"></div>
-
-<h2>Manage a booking</h2>
-<div class="search" style="display:grid;grid-template-columns:1fr auto auto;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px">
-<div><label for="bid">Booking number</label><input id="bid" type="number" min="1" placeholder="e.g. 1"></div>
-<button id="findBtn" style="align-self:end">Find booking</button>
-<button id="cancelBtn" class="danger" style="align-self:end">Cancel booking</button>
-</div>
-<div id="bookingInfo"></div>
-
-<details>
-<summary>Add a hotel</summary>
-<form id="addForm">
-<div class="cols">
-<div><label for="hn">Hotel name</label><input id="hn" required></div>
-<div><label for="hc">City</label><input id="hc" required></div>
-<div><label for="hp">Price per night (₹)</label><input id="hp" type="number" min="1" required></div>
-<div><label for="hr">Rooms</label><input id="hr" type="number" min="1" step="1" required></div>
-<div><label for="hrt">Rating (0–5)</label><input id="hrt" type="number" min="0" max="5" step="0.1"></div>
-</div>
-<button type="submit">Add hotel</button>
-<div id="addMsg" class="msg"></div>
-</form>
-</details>
-</div>
-
-<dialog id="dlg">
-<form id="bookForm" method="dialog" style="margin:0">
-<h2 id="dTitle" style="margin-top:0"></h2>
-<div class="cols" style="grid-template-columns:1fr">
-<div><label for="gn">Your name</label><input id="gn" required></div>
-<div><label for="ge">Email</label><input id="ge" type="email" required></div>
-<div><label for="ci">Check-in</label><input id="ci" type="date" required></div>
-<div><label for="co">Check-out</label><input id="co" type="date" required></div>
-</div>
-<div id="total" class="muted"></div>
-<div id="dMsg" class="msg"></div>
-<div class="actions"><button type="button" class="ghost" id="closeBtn">Close</button><button type="submit" id="confirmBtn">Confirm booking</button></div>
-</form>
-</dialog>
-
+<div class="topline">YOUR NEXT GETAWAY STARTS HERE &nbsp; ✦ &nbsp; DISCOVER STAYS ACROSS INDIA</div>
+<nav class="nav"><div class="container navinner">
+<a class="brand" href="#"><span class="brandmark">⌂</span><span>stay<em>finder</em></span></a>
+<div class="navlinks"><a href="#destinations">Destinations</a><a href="#stays">Explore stays</a><a href="#why">Why StayFinder</a></div>
+<div class="navright"><button onclick="document.getElementById('bookingLookup').scrollIntoView({behavior:'smooth'})">My booking</button><button class="host" onclick="document.getElementById('admin').scrollIntoView({behavior:'smooth'})">List a stay</button></div>
+</div></nav>
+<section class="hero"><div class="container"><div class="heroContent">
+<div class="eyebrow">Make room for somewhere new</div>
+<h1>Find your <span>somewhere.</span></h1>
+<p>From slow mornings by the sea to city breaks worth remembering. Your next stay is closer than you think.</p>
+</div></div></section>
+<div class="container searchWrap"><form class="searchPanel" id="searchForm">
+<div class="searchField"><label for="city">Where to?</label><input id="city" placeholder="Enter a city, e.g. Goa" autocomplete="off"></div>
+<div class="searchField"><label for="maxPrice">Your nightly budget</label><input id="maxPrice" type="number" min="1" placeholder="Any price (₹)"></div>
+<button class="primary" type="submit">⌕ &nbsp; Find stays</button>
+</form></div>
+<main class="container">
+<section class="section" id="destinations"><div class="sectionHead"><div><div class="kicker">A little inspiration</div><h2>Popular places to explore</h2><p>Pick a place. We'll help you find a place to stay.</p></div><a class="textlink" href="#stays">Explore all stays ↗</a></div>
+<div class="destinations">
+<button class="destination" data-city="Goa"><img loading="lazy" src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=600&q=80" alt="Goa coastline"><span class="destLabel"><strong>Goa</strong><small>Sun, sand & slow days</small></span></button>
+<button class="destination" data-city="Jaipur"><img loading="lazy" src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=600&q=80" alt="Jaipur palace"><span class="destLabel"><strong>Jaipur</strong><small>Colourful royal escapes</small></span></button>
+<button class="destination" data-city="Manali"><img loading="lazy" src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80" alt="Manali mountains"><span class="destLabel"><strong>Manali</strong><small>Mountains calling</small></span></button>
+<button class="destination" data-city="Varanasi"><img loading="lazy" src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=600&q=80" alt="Varanasi ghats"><span class="destLabel"><strong>Varanasi</strong><small>Culture around every corner</small></span></button>
+<button class="destination" data-city="Mumbai"><img loading="lazy" src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=600&q=80" alt="Mumbai skyline"><span class="destLabel"><strong>Mumbai</strong><small>The city that never slows</small></span></button>
+</div></section>
+<section class="section resultsSection" id="stays"><div class="resultsToolbar"><div><div class="kicker">Handpicked for your next trip</div><h2 id="resultsTitle">Explore stays</h2></div><select class="sort" id="sort"><option value="recommended">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select></div>
+<div id="hotels" class="grid" aria-live="polite"></div></section>
+<section class="promise" id="why"><div class="promiseGrid">
+<div class="promiseItem"><span class="promiseIcon">⌕</span><div><strong>Find your kind of stay</strong><small>Explore destinations and compare prices.</small></div></div>
+<div class="promiseItem"><span class="promiseIcon">♡</span><div><strong>Simple booking experience</strong><small>Clear details from search to confirmation.</small></div></div>
+<div class="promiseItem"><span class="promiseIcon">✓</span><div><strong>Stay in control</strong><small>Look up or cancel a booking with its ID.</small></div></div>
+</div></section>
+<section class="section" id="bookingLookup"><div class="kicker">Need a quick check?</div><h2>Manage your booking</h2><p style="color:var(--muted);margin:7px 0 0">Enter the booking number from your confirmation.</p>
+<div class="bookingManage"><input id="bid" type="number" min="1" placeholder="Your booking number"><button id="findBtn">Find booking</button><button id="cancelBtn">Cancel</button></div><div id="bookingInfo"></div></section>
+<details class="admin" id="admin"><summary>Partner area · Add a hotel listing</summary><form id="addForm"><div class="formGrid">
+<div><label for="hn">Property name</label><input id="hn" required placeholder="Hotel name"></div><div><label for="hc">City</label><input id="hc" required placeholder="City"></div><div><label for="hp">Price per night (₹)</label><input id="hp" type="number" min="1" required></div><div><label for="hr">Total rooms</label><input id="hr" type="number" min="1" step="1" required></div><div><label for="hrt">Guest rating (0–5)</label><input id="hrt" type="number" min="0" max="5" step=".1"></div>
+</div><button class="primary" type="submit" style="padding:11px 20px">Add property</button><div id="addMsg" class="msg"></div></form></details>
+</main>
+<footer><div class="container"><div class="footerGrid">
+<div><a class="brand footerBrand" href="#"><span class="brandmark">⌂</span><span>stay<em>finder</em></span></a><p>Find a place that feels right. Discover stays across India's favourite destinations with StayFinder.</p></div>
+<div class="footerCol"><strong>Discover</strong><a href="#destinations">Popular destinations</a><a href="#stays">Explore stays</a><a href="#why">Why StayFinder</a></div>
+<div class="footerCol"><strong>Your trip</strong><a href="#bookingLookup">Manage booking</a><a href="#admin">List a property</a></div>
+</div><div class="copyright"><span>© 2026 StayFinder. All rights reserved.</span><span>Made for journeys worth remembering.</span></div></div></footer>
+<dialog id="dlg"><form id="bookForm" class="dialog">
+<div class="dialogTop"><div><div class="kicker">Almost there</div><h2 id="dTitle">Complete your booking</h2><p>Enter your details to request this stay.</p></div><button type="button" class="close" id="closeBtn" aria-label="Close">×</button></div>
+<div class="dialogGrid"><div class="wide"><label for="gn">Full name</label><input id="gn" required placeholder="Your name"></div><div class="wide"><label for="ge">Email address</label><input id="ge" type="email" required placeholder="you@example.com"></div><div><label for="ci">Check-in</label><input id="ci" type="date" required></div><div><label for="co">Check-out</label><input id="co" type="date" required></div></div>
+<div id="total" class="estimate">Choose your dates to see the estimate.</div><div id="dMsg" class="msg"></div><div class="dialogActions"><button type="button" class="secondary" id="closeBtn2">Back</button><button type="submit" class="primary" id="confirmBtn">Confirm booking</button></div>
+</form></dialog>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
-const SAMPLE=[
-{name:'Sea View Resort',city:'Goa',pricePerNight:3200,totalRooms:3,rating:4.5},
-{name:'Palm Shore Stay',city:'Goa',pricePerNight:1800,totalRooms:2,rating:4.1},
-{name:'Amber Fort Haveli',city:'Jaipur',pricePerNight:2600,totalRooms:2,rating:4.7},
-{name:'Pink City Inn',city:'Jaipur',pricePerNight:1400,totalRooms:4,rating:3.9},
-{name:'Pine Ridge Lodge',city:'Manali',pricePerNight:2200,totalRooms:2,rating:4.4},
-{name:'Ganga Ghat Homestay',city:'Varanasi',pricePerNight:1200,totalRooms:3,rating:4.2}];
-
-/* ---- API layer: real backend first, in-browser demo if it is not reachable ---- */
-let demoMode=false;const demo={hotels:[],bookings:[],nh:1,nb:1};
-function startDemo(){if(demoMode)return;demoMode=true;$('banner').hidden=false;SAMPLE.forEach(h=>mock('/api/hotels',{method:'POST',body:JSON.stringify(h)}));}
-async function api(path,o={}){
- if(!demoMode){
-  try{
-   const r=await fetch(path,{cache:'no-store',headers:{'Content-Type':'application/json'},...o});
-   if(!(r.headers.get('content-type')||'').includes('json'))throw 0;
-   return{status:r.status,data:await r.json()};
-  }catch(e){startDemo();}
- }
- return mock(path,o);
-}
-function mock(path,o){
- const m=o.method||'GET',u=new URL(path,'http://x'),b=o.body?JSON.parse(o.body):{},R=(s,d)=>({status:s,data:d});
- if(u.pathname==='/api/hotels'&&m==='GET'){
-  const c=(u.searchParams.get('city')||'').toLowerCase(),p=+u.searchParams.get('maxPrice')||0;
-  return R(200,demo.hotels.filter(h=>(!c||h.city.toLowerCase()===c)&&(!p||+h.price_per_night<=p)));}
- if(u.pathname==='/api/hotels'&&m==='POST'){
-  const h={id:demo.nh++,name:b.name,city:b.city,price_per_night:b.pricePerNight,total_rooms:b.totalRooms,rating:b.rating};
-  demo.hotels.push(h);return R(201,h);}
- if(u.pathname==='/api/bookings'&&m==='POST'){
-  const h=demo.hotels.find(x=>x.id===b.hotelId);if(!h)return R(404,{error:'Hotel not found'});
-  if(!(b.checkOut>b.checkIn))return R(400,{errors:['Check-out must be after check-in']});
-  const n=demo.bookings.filter(x=>x.hotel_id===h.id&&x.status==='confirmed'&&x.check_in<b.checkOut&&x.check_out>b.checkIn).length;
-  if(n>=h.total_rooms)return R(409,{error:'No rooms available for these dates'});
-  const k={id:demo.nb++,hotel_id:h.id,guest_name:b.guestName,guest_email:b.guestEmail,check_in:b.checkIn,check_out:b.checkOut,status:'confirmed'};
-  demo.bookings.push(k);return R(201,k);}
- const mm=u.pathname.match(/^\/api\/bookings\/(\d+)$/);
- if(mm){const k=demo.bookings.find(x=>x.id===+mm[1]);if(!k)return R(404,{error:'Booking not found'});if(m==='DELETE')k.status='cancelled';return R(200,k);}
- return R(404,{error:'Not found'});
-}
-const errText=d=>d.errors?d.errors.join(' '):(d.error||'Something went wrong. Try again.');
-
-/* ---- Hotels list ---- */
-const COLORS=['#0e7c86','#8a4fff','#c2410c','#1d6fb8','#2f855a','#b4236f'];
-let current=null;
-async function load(){
- const p=new URLSearchParams();
- if($('city').value.trim())p.set('city',$('city').value.trim());
- if($('maxPrice').value)p.set('maxPrice',$('maxPrice').value);
- const {status,data}=await api('/api/hotels'+(p.toString()?'?'+p:''));
- const box=$('hotels');
- if(status!==200){box.innerHTML='<div class="empty">'+esc(errText(data))+'</div>';return;}
- $('resultsTitle').textContent=data.length?data.length+(data.length===1?' hotel':' hotels')+' found':'Hotels';
- if(!data.length){
-  const filtered=p.toString();
-  box.innerHTML='<div class="empty" style="grid-column:1/-1">'+(filtered?'No hotels match your search. Try another city or a higher budget.':'No hotels yet. Load a few sample hotels to explore the site.<div class="actions" style="justify-content:center"><button id="seed">Load sample hotels</button></div>')+'</div>';
-  const s=$('seed');if(s)s.onclick=async()=>{for(const h of SAMPLE)await api('/api/hotels',{method:'POST',body:JSON.stringify(h)});load();};
-  return;}
- box.innerHTML=data.map(h=>`<article class="hotel"><div class="band" style="background:${COLORS[h.id%COLORS.length]}">${esc(h.city)}</div>
- <div class="body"><div class="row"><strong>${esc(h.name)}</strong><span class="muted">${h.rating!==null&&h.rating!==undefined?'★ '+Number(h.rating).toFixed(1):'New'}</span></div>
- <div class="row"><span class="price">${money(h.price_per_night)} <span class="muted">/ night</span></span></div>
- <span class="muted">${h.total_rooms} ${h.total_rooms==1?'room':'rooms'} in total</span>
- <button data-id="${h.id}">Book this hotel</button></div></article>`).join('');
- box.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>openBook(data.find(h=>h.id==b.dataset.id)));
-}
-$('searchForm').onsubmit=e=>{e.preventDefault();load();};
-
-/* ---- Booking dialog ---- */
-function iso(d){return d.toISOString().slice(0,10);}
-function openBook(h){
- current=h;$('dTitle').textContent='Book '+h.name;$('dMsg').textContent='';$('dMsg').className='msg';$('total').textContent='';
- const t=new Date(),n=new Date(Date.now()+864e5*2);
- $('ci').min=iso(t);$('ci').value=iso(new Date(Date.now()+864e5));$('co').value=iso(n);$('confirmBtn').disabled=false;calc();$('dlg').showModal();
-}
-function calc(){
- const a=new Date($('ci').value),b=new Date($('co').value),n=Math.round((b-a)/864e5);
- $('total').textContent=n>0&&current?n+(n==1?' night':' nights')+' × '+money(current.price_per_night)+' = '+money(n*current.price_per_night):'';
-}
-$('ci').onchange=$('co').onchange=calc;
-$('closeBtn').onclick=()=>$('dlg').close();
-$('bookForm').onsubmit=async e=>{
- e.preventDefault();$('confirmBtn').disabled=true;
- const {status,data}=await api('/api/bookings',{method:'POST',body:JSON.stringify({hotelId:current.id,guestName:$('gn').value,guestEmail:$('ge').value,checkIn:$('ci').value,checkOut:$('co').value})});
- const m=$('dMsg');
- if(status===201){m.className='msg ok';m.textContent='Booking confirmed. Your booking number is '+data.id+'. Keep it to view or cancel this booking.';$('bid').value=data.id;}
- else{m.className='msg err';m.textContent=errText(data);$('confirmBtn').disabled=false;}
-};
-
-/* ---- Manage booking ---- */
-function showBooking(k){
- $('bookingInfo').innerHTML=`<div class="mb"><strong>Booking #${k.id}</strong> · <span style="color:${k.status==='confirmed'?'var(--ok)':'var(--bad)'}">${esc(k.status)}</span><br>
- <span class="muted">${esc(k.guest_name)} · ${esc(k.check_in)} to ${esc(k.check_out)}</span></div>`;
-}
-async function manage(method){
- const id=$('bid').value;if(!id){$('bookingInfo').innerHTML='<div class="msg err">Enter your booking number first.</div>';return;}
- const {status,data}=await api('/api/bookings/'+encodeURIComponent(id),{method});
- if(status===200)showBooking(data);else $('bookingInfo').innerHTML='<div class="msg err">'+esc(errText(data))+'</div>';
-}
-$('findBtn').onclick=()=>manage('GET');
-$('cancelBtn').onclick=()=>manage('DELETE');
-
-/* ---- Add hotel ---- */
-$('addForm').onsubmit=async e=>{
- e.preventDefault();
- const body={name:$('hn').value,city:$('hc').value,pricePerNight:Number($('hp').value),totalRooms:Number($('hr').value)};
- if($('hrt').value!=='')body.rating=Number($('hrt').value);
- const {status,data}=await api('/api/hotels',{method:'POST',body:JSON.stringify(body)});
- const m=$('addMsg');
- if(status===201){m.className='msg ok';m.textContent=data.name+' was added.';$('addForm').reset();load();}
- else{m.className='msg err';m.textContent=errText(data);}
-};
+const photoByCity={
+'goa':'photo-1512343879784-a960bf40e7f2','jaipur':'photo-1599661046827-dacff0c0f09a','manali':'photo-1626621341517-bbf3d9990a23','varanasi':'photo-1561361513-2d000a50f0dc','mumbai':'photo-1570168007204-dfb528c6958f','kanpur':'photo-1566073771259-6a8506099945','lucknow':'photo-1564501049412-61c2a3083791','delhi':'photo-1566073771259-6a8506099945','bengaluru':'photo-1566073771259-6a8506099945','hyderabad':'photo-1564501049412-61c2a3083791','pune':'photo-1566073771259-6a8506099945','agra':'photo-1564501049412-61c2a3083791','noida':'photo-1566073771259-6a8506099945','chennai':'photo-1564501049412-61c2a3083791','kolkata':'photo-1566073771259-6a8506099945'};
+const photoUrl=city=>'https://images.unsplash.com/'+(photoByCity[String(city).toLowerCase()]||'photo-1566073771259-6a8506099945')+'?auto=format&fit=crop&w=900&q=80';
+const SAMPLE=[{name:'Sea View Resort',city:'Goa',pricePerNight:3200,totalRooms:3,rating:4.5},{name:'Palm Shore Stay',city:'Goa',pricePerNight:1800,totalRooms:2,rating:4.1},{name:'Amber Fort Haveli',city:'Jaipur',pricePerNight:2600,totalRooms:2,rating:4.7},{name:'Pink City Inn',city:'Jaipur',pricePerNight:1400,totalRooms:4,rating:3.9},{name:'Pine Ridge Lodge',city:'Manali',pricePerNight:2200,totalRooms:2,rating:4.4},{name:'Ganga Ghat Homestay',city:'Varanasi',pricePerNight:1200,totalRooms:3,rating:4.2}];
+let demoMode=false;const demo={hotels:[],bookings:[],nh:1,nb:1};let current=null;
+function startDemo(){if(demoMode)return;demoMode=true;SAMPLE.forEach(h=>mock('/api/hotels',{method:'POST',body:JSON.stringify(h)}));}
+async function api(path,o={}){if(!demoMode){try{const r=await fetch(path,{cache:'no-store',headers:{'Content-Type':'application/json'},...o});if(!(r.headers.get('content-type')||'').includes('json'))throw Error('API unavailable');return{status:r.status,data:await r.json()};}catch(e){startDemo();}}return mock(path,o);}
+function mock(path,o){const m=o.method||'GET',u=new URL(path,'http://x'),b=o.body?JSON.parse(o.body):{},R=(s,d)=>({status:s,data:d});if(u.pathname==='/api/hotels'&&m==='GET'){const c=(u.searchParams.get('city')||'').trim().toLowerCase(),p=+u.searchParams.get('maxPrice')||0;return R(200,demo.hotels.filter(h=>(!c||h.city.toLowerCase()===c)&&(!p||+h.price_per_night<=p)));}if(u.pathname==='/api/hotels'&&m==='POST'){const h={id:demo.nh++,name:b.name,city:b.city,price_per_night:b.pricePerNight,total_rooms:b.totalRooms,rating:b.rating};demo.hotels.push(h);return R(201,h);}if(u.pathname==='/api/bookings'&&m==='POST'){const h=demo.hotels.find(x=>x.id===b.hotelId);if(!h)return R(404,{error:'Hotel not found'});if(!(b.checkOut>b.checkIn))return R(400,{errors:['Check-out must be after check-in']});const n=demo.bookings.filter(x=>x.hotel_id===h.id&&x.status==='confirmed'&&x.check_in<b.checkOut&&x.check_out>b.checkIn).length;if(n>=h.total_rooms)return R(409,{error:'No rooms available for these dates'});const k={id:demo.nb++,hotel_id:h.id,guest_name:b.guestName,guest_email:b.guestEmail,check_in:b.checkIn,check_out:b.checkOut,status:'confirmed'};demo.bookings.push(k);return R(201,k);}const mm=u.pathname.match(/^\/api\/bookings\/(\d+)$/);if(mm){const k=demo.bookings.find(x=>x.id===+mm[1]);if(!k)return R(404,{error:'Booking not found'});if(m==='DELETE')k.status='cancelled';return R(200,k);}return R(404,{error:'Not found'});}
+const errText=d=>d.errors?d.errors.join(' '):(d.error||'Something went wrong. Please try again.');
+async function load(){const p=new URLSearchParams();if($('city').value.trim())p.set('city',$('city').value.trim());if($('maxPrice').value)p.set('maxPrice',$('maxPrice').value);const {status,data}=await api('/api/hotels'+(p.toString()?'?'+p:''));const box=$('hotels');if(status!==200){box.innerHTML='<div class="empty">'+esc(errText(data))+'</div>';return;}const sort=$('sort').value;if(sort==='low')data.sort((a,b)=>a.price_per_night-b.price_per_night);if(sort==='high')data.sort((a,b)=>b.price_per_night-a.price_per_night);if(sort==='rating')data.sort((a,b)=>(b.rating||0)-(a.rating||0));$('resultsTitle').textContent=data.length?data.length+' stays to explore':'No stays found';if(!data.length){box.innerHTML='<div class="empty"><strong>No stays found just yet</strong>Try another destination or increase your nightly budget.</div>';return;}box.innerHTML=data.map(h=>{const sample=String(h.name).startsWith('Demo ');return '<article class="hotel"><div class="photo"><img loading="lazy" src="'+photoUrl(h.city)+'" alt="'+esc(h.city)+' stay" onerror="this.src=\'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80\'"><span class="photoTag">'+(sample?'SAMPLE LISTING':'STAYFINDER LISTING')+'</span><button class="heart" aria-label="Save stay" type="button">♡</button></div><div class="hotelBody"><div class="hotelMeta"><span>⌖ '+esc(h.city)+'</span><span class="rating">★ '+(h.rating!==null&&h.rating!==undefined?Number(h.rating).toFixed(1):'New')+'</span></div><h3>'+esc(h.name.replace(/^Demo /,''))+'</h3><div class="hotelDesc">Comfortable stay · '+h.total_rooms+' rooms listed</div><div class="hotelBottom"><div><div class="price">'+money(h.price_per_night)+' <small>/ night</small></div><small style="color:#849087">Excl. applicable taxes</small></div><button class="bookBtn" data-id="'+h.id+'">View stay →</button></div></div></article>';}).join('');box.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>openBook(data.find(h=>h.id==b.dataset.id)));box.querySelectorAll('.heart').forEach(b=>b.onclick=()=>{b.textContent=b.textContent==='♡'?'♥':'♡';b.style.color=b.textContent==='♥'?'#c14b58':'#3d5146';});}
+$('searchForm').onsubmit=e=>{e.preventDefault();load();$('stays').scrollIntoView({behavior:'smooth'});};$('sort').onchange=load;
+document.querySelectorAll('.destination').forEach(b=>b.onclick=()=>{$('city').value=b.dataset.city;$('maxPrice').value='';load();$('stays').scrollIntoView({behavior:'smooth'});});
+function dateISO(d){return d.toISOString().slice(0,10);}
+function openBook(h){current=h;$('dTitle').textContent=h.name.replace(/^Demo /,'');$('dMsg').textContent='';$('dMsg').className='msg';const t=new Date(),tomorrow=new Date(Date.now()+86400000),after=new Date(Date.now()+2*86400000);$('ci').min=dateISO(t);$('ci').value=dateISO(tomorrow);$('co').min=dateISO(tomorrow);$('co').value=dateISO(after);$('gn').value='';$('ge').value='';$('confirmBtn').disabled=false;calc();$('dlg').showModal();}
+function calc(){const a=new Date($('ci').value),b=new Date($('co').value),n=Math.round((b-a)/86400000);$('total').textContent=n>0&&current?n+' night'+(n===1?'':'s')+' · '+money(current.price_per_night)+' per night · Estimated total '+money(n*current.price_per_night):'Select a valid check-out date after check-in.';}
+$('ci').onchange=()=>{$('co').min=$('ci').value;calc();};$('co').onchange=calc;$('closeBtn').onclick=$('closeBtn2').onclick=()=>$('dlg').close();
+$('bookForm').onsubmit=async e=>{e.preventDefault();if(!$('ci').value||!$('co').value||$('co').value<=$('ci').value){$('dMsg').className='msg err';$('dMsg').textContent='Check-out must be after check-in.';return;} $('confirmBtn').disabled=true;const {status,data}=await api('/api/bookings',{method:'POST',body:JSON.stringify({hotelId:current.id,guestName:$('gn').value,guestEmail:$('ge').value,checkIn:$('ci').value,checkOut:$('co').value})});if(status===201){$('dMsg').className='msg ok';$('dMsg').textContent='Booking request confirmed. Your booking number is '+data.id+'. Save this number to manage your booking.';$('bid').value=data.id;}else{$('dMsg').className='msg err';$('dMsg').textContent=errText(data);$('confirmBtn').disabled=false;}};
+function showBooking(k){$('bookingInfo').innerHTML='<div class="msg '+(k.status==='confirmed'?'ok':'err')+'"><strong>Booking #'+k.id+'</strong> · '+esc(k.status)+'<br>'+esc(k.guest_name)+' · '+esc(k.check_in)+' to '+esc(k.check_out)+'</div>';}
+async function manage(method){const id=$('bid').value;if(!id){$('bookingInfo').innerHTML='<div class="msg err">Enter your booking number first.</div>';return;}const {status,data}=await api('/api/bookings/'+encodeURIComponent(id),{method});if(status===200)showBooking(data);else $('bookingInfo').innerHTML='<div class="msg err">'+esc(errText(data))+'</div>';}
+$('findBtn').onclick=()=>manage('GET');$('cancelBtn').onclick=()=>manage('DELETE');
+$('addForm').onsubmit=async e=>{e.preventDefault();const body={name:$('hn').value,city:$('hc').value,pricePerNight:Number($('hp').value),totalRooms:Number($('hr').value)};if($('hrt').value!=='')body.rating=Number($('hrt').value);const {status,data}=await api('/api/hotels',{method:'POST',body:JSON.stringify(body)});const m=$('addMsg');if(status===201){m.className='msg ok';m.textContent=data.name+' added successfully.';$('addForm').reset();load();}else{m.className='msg err';m.textContent=errText(data);}};
 load();
 </script>
-</body>
-</html>
+</body></html>
