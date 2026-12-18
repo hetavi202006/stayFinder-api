@@ -72,6 +72,36 @@ curl -X POST localhost:3000/api/bookings -H "Content-Type: application/json" \
   -d '{"hotelId":1,"guestName":"Asha","guestEmail":"asha@example.com","checkIn":"2026-12-01","checkOut":"2026-12-05"}'
 ```
 
+## AWS deployment (EC2 + CloudWatch)
+
+The repository includes Terraform under infra/aws/ec2 and a GitHub Actions deployment workflow. Provisioning is intentionally opt-in: it creates billable AWS resources only after you configure your own account.
+
+### Prerequisites
+- An AWS account with permission to create EC2, IAM, CloudWatch, SNS and security-group resources.
+- Terraform 1.5+ and AWS CLI configured locally for the target account.
+- A GitHub Actions OIDC identity provider in IAM for https://token.actions.githubusercontent.com with audience sts.amazonaws.com. Supply its ARN as github_oidc_provider_arn.
+
+### Provision infrastructure
+1. Open infra/aws/ec2 and copy terraform.tfvars.example to terraform.tfvars.
+2. Set github_oidc_provider_arn to your account's GitHub Actions OIDC provider ARN. Optionally set alarm_email to an address you control.
+3. Run:
+   terraform init
+   terraform fmt -recursive
+   terraform validate
+   terraform plan
+   terraform apply
+4. Save the outputs instance_id and github_actions_role_arn.
+5. In GitHub repository Settings -> Secrets and variables -> Actions -> Variables, add AWS_ROLE_TO_ASSUME, STAYFINDER_EC2_INSTANCE_ID and AWS_REGION (for example ap-south-1).
+6. Confirm the SNS email subscription if you configured alarm_email.
+7. Merge the deployment code into main. The deploy-aws workflow runs on pushes to main; you can also trigger it manually from Actions.
+
+The EC2 instance uses Systems Manager instead of SSH, exposes only HTTP port 80, and sends Docker/system logs plus host metrics to CloudWatch. The workflow assumes the Terraform-created IAM role through GitHub OIDC and deploys the selected commit using Systems Manager. No AWS access keys or private SSH keys are stored in GitHub.
+
+### Cost and production notes
+- EC2, EBS, CloudWatch ingestion/retention, SNS and data transfer may incur AWS charges. Review the Terraform plan and current AWS pricing before applying.
+- The example uses a single EC2 host with Docker Compose and a local PostgreSQL volume. It is a learning/demo deployment, not a highly available production topology; instance loss can affect database persistence.
+- HTTP is used to keep the example simple. Configure a domain, HTTPS reverse proxy or load balancer, TLS certificates, backups, and managed PostgreSQL before handling real customer data.
+- The optional SNS subscription must be confirmed by its recipient. CloudWatch alarms are created during Terraform apply.
+
 ## CI
-Every push runs the test suite against a PostgreSQL service container, then builds the Docker image
-(`.github/workflows/ci.yml`).
+Every push runs the PostgreSQL-backed Jest/Supertest suite and validates/builds the Docker Compose stack. A separate Terraform workflow formats and validates the AWS infrastructure.
