@@ -17,3 +17,8 @@ output "github_actions_role_arn" {
 output "cloudwatch_log_groups" {
   value = [aws_cloudwatch_log_group.docker.name, aws_cloudwatch_log_group.system.name]
 }
+
+output "cloudwatch_alarm_topic_arn" {
+  value       = aws_sns_topic.alerts.arn
+  description = "Subscribe an email recipient via alarm_email and confirm the SNS subscription."
+}
