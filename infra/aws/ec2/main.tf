@@ -174,3 +174,55 @@ resource "aws_iam_role_policy" "github_ssm_deploy" {
     ]
   })
 }
+
+resource "aws_sns_topic" "alerts" {
+  name = "stayfinder-cloudwatch-alerts"
+}
+resource "aws_sns_topic_subscription" "email" {
+  count     = var.alarm_email == "" ? 0 : 1
+  topic_arn = aws_sns_topic.alerts.arn
+  protocol  = "email"
+  endpoint  = var.alarm_email
+}
+resource "aws_cloudwatch_metric_alarm" "memory_high" {
+  alarm_name          = "stayfinder-memory-high"
+  alarm_description   = "Host memory usage is above 85% for two consecutive minutes."
+  namespace           = "StayFinder/Host"
+  metric_name         = "mem_used_percent"
+  statistic           = "Average"
+  period              = 60
+  evaluation_periods  = 2
+  threshold           = 85
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  dimensions          = { InstanceId = aws_instance.stayfinder.id }
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alerts.arn]
+}
+resource "aws_cloudwatch_metric_alarm" "cpu_notification" {
+  alarm_name          = "stayfinder-host-cpu-high"
+  alarm_description   = "Host CPU usage is above 85% for two consecutive minutes."
+  namespace           = "StayFinder/Host"
+  metric_name         = "cpu_usage_active"
+  statistic           = "Average"
+  period              = 60
+  evaluation_periods  = 2
+  threshold           = 85
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  dimensions          = { InstanceId = aws_instance.stayfinder.id }
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alerts.arn]
+}
+resource "aws_cloudwatch_metric_alarm" "status_notification" {
+  alarm_name          = "stayfinder-instance-status-notification"
+  alarm_description   = "EC2 status check failure notification."
+  namespace           = "AWS/EC2"
+  metric_name         = "StatusCheckFailed"
+  statistic           = "Maximum"
+  period              = 60
+  evaluation_periods  = 2
+  threshold           = 1
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  dimensions          = { InstanceId = aws_instance.stayfinder.id }
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alerts.arn]
+}
