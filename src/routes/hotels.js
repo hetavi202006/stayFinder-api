@@ -7,10 +7,10 @@ const router = express.Router();
 
 // GET /api/hotels?city=Goa&maxPrice=3000
 router.get('/', wrap(async (req, res) => {
-  const cacheKey = `hotels:search:${JSON.stringify({
-    city: req.query.city ? String(req.query.city).trim().toLowerCase() : '',
-    maxPrice: req.query.maxPrice === undefined ? '' : String(req.query.maxPrice),
-  })}`;
+  const city = req.query.city === undefined ? '' : String(req.query.city).trim();
+  const maxPrice = req.query.maxPrice === undefined ? '' : String(req.query.maxPrice).trim();
+
+  const cacheKey = `hotels:search:${JSON.stringify({ city: city.toLowerCase(), maxPrice })}`;
   const cached = await cache.getJson(cacheKey);
   if (cached) {
     res.set('X-Cache', 'HIT');
@@ -20,13 +20,13 @@ router.get('/', wrap(async (req, res) => {
   const conditions = [];
   const params = [];
 
-  if (req.query.city) {
-    params.push(req.query.city);
-    conditions.push(`LOWER(city) = LOWER($${params.length})`);
+  if (city) {
+    params.push(city);
+    conditions.push(`LOWER(BTRIM(city)) = LOWER($${params.length})`);
   }
-  if (req.query.maxPrice !== undefined) {
-    const max = Number(req.query.maxPrice);
-    if (Number.isNaN(max) || max <= 0) {
+  if (maxPrice !== '') {
+    const max = Number(maxPrice);
+    if (!Number.isFinite(max) || max <= 0) {
       return res.status(400).json({ error: 'maxPrice must be a positive number' });
     }
     params.push(max);
