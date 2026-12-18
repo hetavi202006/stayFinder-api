@@ -41,7 +41,7 @@ services:
     command: ["node", "src/services/inventory/server.js"]
     environment:
       PORT: 3001
-      DATABASE_URL: postgres://postgres:postgres@db:5432/stayfinder
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/stayfinder
       REDIS_URL: redis://redis:6379
     depends_on:
       db-init:
@@ -60,7 +60,7 @@ services:
     command: ["node", "src/services/booking/server.js"]
     environment:
       PORT: 3002
-      DATABASE_URL: postgres://postgres:postgres@db:5432/stayfinder
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/stayfinder
     depends_on:
       db-init:
         condition: service_completed_successfully
