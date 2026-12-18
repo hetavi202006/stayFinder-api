@@ -36,4 +36,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t stayfinder-api .
+      - run: docker compose config -q
+      - run: docker compose build

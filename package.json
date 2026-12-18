@@ -1,18 +1,23 @@
 {
   "name": "stayfinder-api",
   "version": "1.0.0",
-  "description": "Hotel search and booking REST API with PostgreSQL, tests, Docker and CI",
+  "description": "Distributed hotel search and booking platform with API gateway, inventory and booking services, PostgreSQL, Redis, Docker and CI",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
+    "start": "node src/gateway/server.js",
     "dev": "node --watch src/server.js",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "start:gateway": "node src/gateway/server.js",
+    "start:inventory": "node src/services/inventory/server.js",
+    "start:booking": "node src/services/booking/server.js"
   },
   "license": "MIT",
   "dependencies": {
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
-    "pg": "^8.12.0"
+    "pg": "^8.12.0",
+    "redis": "^4.7.0",
+    "http-proxy": "^1.18.1"
   },
   "devDependencies": {
     "jest": "^29.7.0",

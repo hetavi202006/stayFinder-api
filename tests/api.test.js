@@ -1,5 +1,18 @@
 const request = require('supertest');
+const mockCacheStore = new Map();
+jest.mock('../src/cache', () => ({
+  getJson: jest.fn(async (key) => mockCacheStore.get(key) || null),
+  setJson: jest.fn(async (key, value) => mockCacheStore.set(key, value)),
+  invalidateHotelSearch: jest.fn(async () => {
+    for (const key of mockCacheStore.keys()) {
+      if (key.startsWith('hotels:search:')) mockCacheStore.delete(key);
+    }
+  }),
+}));
 const app = require('../src/app');
+const gatewayApp = require('../src/gateway/app');
+const inventoryApp = require('../src/services/inventory/app');
+const bookingApp = require('../src/services/booking/app');
 const db = require('../src/db');
 
 beforeAll(async () => {
@@ -7,6 +20,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  mockCacheStore.clear();
   await db.query('TRUNCATE bookings, hotels RESTART IDENTITY CASCADE');
 });
 
@@ -23,6 +37,18 @@ const book = (hotelId, checkIn, checkOut, overrides = {}) =>
   request(app).post('/api/bookings').send({
     hotelId, guestName: 'Asha', guestEmail: 'asha@example.com', checkIn, checkOut, ...overrides,
   });
+
+describe('service health', () => {
+  test.each([
+    ['gateway', gatewayApp, 'api-gateway'],
+    ['inventory', inventoryApp, 'inventory'],
+    ['booking', bookingApp, 'booking'],
+  ])('%s service exposes its health endpoint', async (_name, service, expectedName) => {
+    const res = await request(service).get('/health');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ service: expectedName, status: 'ok' });
+  });
+});
 
 describe('health', () => {
   test('GET /health returns ok', async () => {
@@ -54,6 +80,19 @@ describe('hotels', () => {
     expect(res.status).toBe(200);
     expect(res.body).toHaveLength(1);
     expect(res.body[0].name).toBe('A');
+  });
+
+  test('caches repeated hotel searches and invalidates cache after hotel creation', async () => {
+    await createHotel({ name: 'Cached Hotel' });
+    const first = await request(app).get('/api/hotels?city=Goa');
+    const second = await request(app).get('/api/hotels?city=Goa');
+    expect(first.headers['x-cache']).toBe('MISS');
+    expect(second.headers['x-cache']).toBe('HIT');
+
+    await createHotel({ name: 'New Hotel' });
+    const third = await request(app).get('/api/hotels?city=Goa');
+    expect(third.headers['x-cache']).toBe('MISS');
+    expect(third.body).toHaveLength(2);
   });
 
   test('returns 404 for a missing hotel', async () => {
