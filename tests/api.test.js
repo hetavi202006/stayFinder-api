@@ -1,4 +1,14 @@
 const request = require('supertest');
+const cacheStore = new Map();
+jest.mock('../src/cache', () => ({
+  getJson: jest.fn(async (key) => cacheStore.get(key) || null),
+  setJson: jest.fn(async (key, value) => cacheStore.set(key, value)),
+  invalidateHotelSearch: jest.fn(async () => {
+    for (const key of cacheStore.keys()) {
+      if (key.startsWith('hotels:search:')) cacheStore.delete(key);
+    }
+  }),
+}));
 const app = require('../src/app');
 const db = require('../src/db');
 
@@ -7,6 +17,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  cacheStore.clear();
   await db.query('TRUNCATE bookings, hotels RESTART IDENTITY CASCADE');
 });
 
@@ -54,6 +65,19 @@ describe('hotels', () => {
     expect(res.status).toBe(200);
     expect(res.body).toHaveLength(1);
     expect(res.body[0].name).toBe('A');
+  });
+
+  test('caches repeated hotel searches and invalidates cache after hotel creation', async () => {
+    await createHotel({ name: 'Cached Hotel' });
+    const first = await request(app).get('/api/hotels?city=Goa');
+    const second = await request(app).get('/api/hotels?city=Goa');
+    expect(first.headers['x-cache']).toBe('MISS');
+    expect(second.headers['x-cache']).toBe('HIT');
+
+    await createHotel({ name: 'New Hotel' });
+    const third = await request(app).get('/api/hotels?city=Goa');
+    expect(third.headers['x-cache']).toBe('MISS');
+    expect(third.body).toHaveLength(2);
   });
 
   test('returns 404 for a missing hotel', async () => {
