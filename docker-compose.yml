@@ -26,18 +26,54 @@ services:
       timeout: 5s
       retries: 10
 
-  api:
+  db-init:
     build: .
-    ports:
-      - "3000:3000"
+    command: ["node", "src/init-db.js"]
     environment:
       DATABASE_URL: postgres://postgres:postgres@db:5432/stayfinder
-      REDIS_URL: redis://redis:6379
     depends_on:
       db:
         condition: service_healthy
+    restart: "no"
+
+  inventory-service:
+    build: .
+    command: ["node", "src/services/inventory/server.js"]
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgres://postgres:postgres@db:5432/stayfinder
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
       redis:
         condition: service_healthy
+    restart: unless-stopped
+
+  booking-service:
+    build: .
+    command: ["node", "src/services/booking/server.js"]
+    environment:
+      PORT: 3002
+      DATABASE_URL: postgres://postgres:postgres@db:5432/stayfinder
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  api-gateway:
+    build: .
+    command: ["node", "src/gateway/server.js"]
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      INVENTORY_SERVICE_URL: http://inventory-service:3001
+      BOOKING_SERVICE_URL: http://booking-service:3002
+    depends_on:
+      - inventory-service
+      - booking-service
+    restart: unless-stopped
 
 volumes:
   pgdata:
