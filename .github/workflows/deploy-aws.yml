@@ -36,36 +36,23 @@ jobs:
             exit 1
           fi
 
-          REMOTE_SCRIPT=$(cat <<EOF
-          set -euo pipefail
-          DEPLOY_DIR=/opt/stayfinder
-          DEPLOY_SHA="$DEPLOY_SHA"
-          if ! command -v docker >/dev/null 2>&1; then
-            echo "Docker is not installed yet. Wait for EC2 user-data initialization and rerun."
-            exit 1
-          fi
-          if [ ! -d "$DEPLOY_DIR/.git" ]; then
-            git clone https://github.com/hetavi202006/stayFinder-api.git "$DEPLOY_DIR"
-          fi
-          git -C "$DEPLOY_DIR" fetch --depth 1 origin "$DEPLOY_SHA"
-          git -C "$DEPLOY_DIR" checkout --detach FETCH_HEAD
-          printf 'GATEWAY_HOST_PORT=80\\n' > "$DEPLOY_DIR/.env"
-          cd "$DEPLOY_DIR"
-          docker compose config -q
-          docker compose up -d --build --remove-orphans
-          for attempt in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1/health >/dev/null; then
-              echo "StayFinder deployment healthy at commit $DEPLOY_SHA"
-              exit 0
-            fi
-            sleep 10
-          done
-          docker compose ps
-          docker compose logs --tail=100
-          exit 1
-          EOF
-          )
-
+          REMOTE_SCRIPT=$(printf '%s\n' \
+            'set -euo pipefail' \
+            'DEPLOY_DIR=/opt/stayfinder' \
+            'DEPLOY_SHA=__DEPLOY_SHA__' \
+            'if ! command -v docker >/dev/null 2>&1; then echo "Docker is not installed; wait for EC2 initialization."; exit 1; fi' \
+            'if [ ! -d "$DEPLOY_DIR/.git" ]; then git clone https://github.com/hetavi202006/stayFinder-api.git "$DEPLOY_DIR"; fi' \
+            'git -C "$DEPLOY_DIR" fetch --depth 1 origin "$DEPLOY_SHA"' \
+            'git -C "$DEPLOY_DIR" checkout --detach FETCH_HEAD' \
+            'printf "GATEWAY_HOST_PORT=80\\n" > "$DEPLOY_DIR/.env"' \
+            'cd "$DEPLOY_DIR"' \
+            'docker compose config -q' \
+            'docker compose up -d --build --remove-orphans' \
+            'for attempt in $(seq 1 30); do if curl -fsS http://127.0.0.1/health >/dev/null; then echo "StayFinder healthy at $DEPLOY_SHA"; exit 0; fi; sleep 10; done' \
+            'docker compose ps' \
+            'docker compose logs --tail=100' \
+            'exit 1')
+          REMOTE_SCRIPT="${REMOTE_SCRIPT//__DEPLOY_SHA__/$DEPLOY_SHA}"
           PARAMETERS=$(jq -n --arg script "$REMOTE_SCRIPT" '{commands: [$script]}')
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
