@@ -6,13 +6,17 @@ integration tests, and ships with Docker and a GitHub Actions CI pipeline.
 
 ## Features
 - Search hotels by city and maximum price
+- Optional Redis caching for hotel search responses (60-second TTL) with cache invalidation when a hotel is created; API continues to work if Redis is unavailable
 - Create bookings with date validation and room-availability checks
 - Overbooking prevention using `SELECT ... FOR UPDATE` inside a transaction
 - Cancel bookings (frees the room for those dates)
 - Relational schema with foreign keys, CHECK constraints and indexes
 
 ## Tech stack
-Node.js, Express, PostgreSQL, Jest, Supertest, Docker, Docker Compose, GitHub Actions
+Node.js, Express, PostgreSQL, Redis, Jest, Supertest, Docker, Docker Compose, GitHub Actions
+
+## Redis cache
+Docker Compose starts Redis automatically. Hotel search responses are cached for 60 seconds and hotel creation invalidates the search cache. Set `REDIS_URL` to enable caching; if Redis is unavailable, requests fall back to PostgreSQL.
 
 ## Run with Docker
 ```bash
