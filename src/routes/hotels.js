@@ -1,11 +1,22 @@
 const express = require('express');
 const db = require('../db');
+const cache = require('../cache');
 const { wrap, isPositiveInt } = require('../utils');
 
 const router = express.Router();
 
 // GET /api/hotels?city=Goa&maxPrice=3000
 router.get('/', wrap(async (req, res) => {
+  const cacheKey = `hotels:search:${JSON.stringify({
+    city: req.query.city ? String(req.query.city).trim().toLowerCase() : '',
+    maxPrice: req.query.maxPrice === undefined ? '' : String(req.query.maxPrice),
+  })}`;
+  const cached = await cache.getJson(cacheKey);
+  if (cached) {
+    res.set('X-Cache', 'HIT');
+    return res.json(cached);
+  }
+
   const conditions = [];
   const params = [];
 
@@ -27,6 +38,8 @@ router.get('/', wrap(async (req, res) => {
     `SELECT * FROM hotels ${where} ORDER BY rating DESC NULLS LAST, id`,
     params
   );
+  await cache.setJson(cacheKey, rows, 60);
+  res.set('X-Cache', 'MISS');
   res.json(rows);
 }));
 
@@ -56,6 +69,7 @@ router.post('/', wrap(async (req, res) => {
      VALUES ($1, $2, $3, $4, $5) RETURNING *`,
     [name.trim(), city.trim(), pricePerNight, totalRooms, rating]
   );
+  await cache.invalidateHotelSearch();
   res.status(201).json(rows[0]);
 }));
 
