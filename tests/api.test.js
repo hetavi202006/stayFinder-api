@@ -10,6 +10,9 @@ jest.mock('../src/cache', () => ({
   }),
 }));
 const app = require('../src/app');
+const gatewayApp = require('../src/gateway/app');
+const inventoryApp = require('../src/services/inventory/app');
+const bookingApp = require('../src/services/booking/app');
 const db = require('../src/db');
 
 beforeAll(async () => {
@@ -34,6 +37,18 @@ const book = (hotelId, checkIn, checkOut, overrides = {}) =>
   request(app).post('/api/bookings').send({
     hotelId, guestName: 'Asha', guestEmail: 'asha@example.com', checkIn, checkOut, ...overrides,
   });
+
+describe('service health', () => {
+  test.each([
+    ['gateway', gatewayApp, 'api-gateway'],
+    ['inventory', inventoryApp, 'inventory'],
+    ['booking', bookingApp, 'booking'],
+  ])('%s service exposes its health endpoint', async (_name, service, expectedName) => {
+    const res = await request(service).get('/health');
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ service: expectedName, status: 'ok' });
+  });
+});
 
 describe('health', () => {
   test('GET /health returns ok', async () => {
