@@ -1,9 +1,16 @@
 #!/bin/bash
 set -euxo pipefail
 dnf update -y
-dnf install -y docker git docker-compose-plugin amazon-cloudwatch-agent
+dnf install -y docker git curl amazon-cloudwatch-agent
 systemctl enable --now docker
 usermod -aG docker ec2-user
+
+# Install the Compose v2 CLI plugin (AL2023 package availability varies by AMI).
+install -d -m 0755 /usr/local/lib/docker/cli-plugins
+curl -fsSL https://github.com/docker/compose/releases/download/v2.29.7/docker-compose-linux-x86_64 \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+docker compose version
 
 cat >/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json <<'CWCONFIG'
 {
@@ -14,11 +21,11 @@ cat >/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json <<'CWCONF
   },
   "metrics": {
     "namespace": "StayFinder/Host",
-    "append_dimensions": { "InstanceId": "${!aws:InstanceId}" },
+    "append_dimensions": { "InstanceId": "$${aws:InstanceId}" },
     "metrics_collected": {
       "mem": { "measurement": ["mem_used_percent"], "metrics_collection_interval": 60 },
       "disk": { "measurement": ["used_percent"], "resources": ["/"], "metrics_collection_interval": 60 },
-      "cpu": { "measurement": [" usage_active"], "totalcpu": true, "metrics_collection_interval": 60 }
+      "cpu": { "measurement": ["cpu_usage_active"], "totalcpu": true, "metrics_collection_interval": 60 }
     }
   },
   "logs": {
