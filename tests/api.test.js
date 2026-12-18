@@ -1,11 +1,11 @@
 const request = require('supertest');
-const cacheStore = new Map();
+const mockCacheStore = new Map();
 jest.mock('../src/cache', () => ({
-  getJson: jest.fn(async (key) => cacheStore.get(key) || null),
-  setJson: jest.fn(async (key, value) => cacheStore.set(key, value)),
+  getJson: jest.fn(async (key) => mockCacheStore.get(key) || null),
+  setJson: jest.fn(async (key, value) => mockCacheStore.set(key, value)),
   invalidateHotelSearch: jest.fn(async () => {
-    for (const key of cacheStore.keys()) {
-      if (key.startsWith('hotels:search:')) cacheStore.delete(key);
+    for (const key of mockCacheStore.keys()) {
+      if (key.startsWith('hotels:search:')) mockCacheStore.delete(key);
     }
   }),
 }));
@@ -17,7 +17,7 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
-  cacheStore.clear();
+  mockCacheStore.clear();
   await db.query('TRUNCATE bookings, hotels RESTART IDENTITY CASCADE');
 });
 
