@@ -21,3 +21,8 @@ variable "log_retention_days" {
   type    = number
   default = 14
 }
+variable "alarm_email" {
+  description = "Optional email address for CloudWatch alarm notifications. The recipient must confirm the SNS subscription."
+  type        = string
+  default     = ""
+}
